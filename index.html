@@ -456,17 +456,22 @@
 
   document.addEventListener('click', function(e) {
     if (adBypass) return;
+    const modal = document.getElementById('adDownloadModal');
+    const counter = document.getElementById('adCountdown');
+    if (!modal || !counter) return; // Modal එක නැත්නම් බටන් එක Block කරන්නේ නෑ
+
     const btn = e.target.closest('button, a');
     if (!btn || btn.closest('#adDownloadModal')) return;
 
     const txt = (btn.innerText || '').toLowerCase();
+    // "Export" බටන් එක අතෑරලා, ඇතුළේ තියෙන Download PDF/PNG/JPG බටන් වලට විතරක් වැඩ කරන්න
+    if (txt.includes('export')) return;
+
     if (txt.includes('pdf') || txt.includes('png') || txt.includes('jpg') || txt.includes('jpeg')) {
       e.preventDefault();
       e.stopPropagation();
       e.stopImmediatePropagation();
 
-      const modal = document.getElementById('adDownloadModal');
-      const counter = document.getElementById('adCountdown');
       let sec = 5;
       counter.textContent = sec;
       modal.style.display = 'flex';
