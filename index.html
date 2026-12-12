@@ -450,5 +450,50 @@
 <footer style="text-align:center; padding:18px 12px; font-size:12px; color:#94a3b8; border-top:1px solid rgba(255,255,255,0.08); margin-top:24px;">
     <p><strong>Dila Net — Free Online CV Maker</strong> | Create professional, ATS-friendly CVs and resumes for Sri Lanka, UK, USA, Germany, UAE & International jobs. Download instantly as PDF, PNG, or JPG with no watermark.</p>
   </footer>
+<!-- Download Ad Popup -->
+<div id="adDownloadModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.82); z-index:99999; align-items:center; justify-content:center;">
+  <div style="background:#0f172a; color:#fff; padding:24px; border-radius:14px; text-align:center; max-width:360px; width:92%; border:1px solid rgba(255,255,255,0.15);">
+    <h3 style="margin:0 0 8px; font-size:18px;">Preparing your CV...</h3>
+    <p style="margin:0 0 14px; font-size:14px; color:#94a3b8;">
+      Downloading automatically in <strong id="adCountdown" style="color:#38bdf8;">5</strong> seconds
+    </p>
+
+    <div style="width:300px; height:250px; margin:0 auto 14px; background:#1e293b; display:flex; align-items:center; justify-content:center; border-radius:8px; overflow:hidden;">
+      <script>
+        atOptions = {
+          'key' : '8ff896dd69e6230ec1f7ab2320358003',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/8ff896dd69e6230ec1f7ab2320358003"></script>
+    </div>
+
+    <button onclick="clearInterval(adTimer); document.getElementById('adDownloadModal').style.display='none'" style="background:transparent; border:1px solid #475569; color:#cbd5e1; padding:6px 14px; border-radius:6px; cursor:pointer; font-size:12px;">Cancel</button>
+  </div>
+</div>
+
+<script>
+  let adTimer;
+  function startAdDownload(downloadFn) {
+    const modal = document.getElementById('adDownloadModal');
+    const counter = document.getElementById('adCountdown');
+    let sec = 5;
+    counter.textContent = sec;
+    modal.style.display = 'flex';
+    clearInterval(adTimer);
+    adTimer = setInterval(() => {
+      sec--;
+      counter.textContent = sec;
+      if (sec <= 0) {
+        clearInterval(adTimer);
+        modal.style.display = 'none';
+        downloadFn();
+      }
+    }, 1000);
+  }
+</script>
 </body>
 </html>
